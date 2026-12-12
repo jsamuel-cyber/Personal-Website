@@ -16,9 +16,10 @@ function el(tag, className, text) {
 let currentGalleryContext = null;
 
 // Each frame carries its photo's shape: --ar for the desktop row (0.8-2.2), --ar-m for the phone (1-2.2).
-// Lazy photos in closed panels have not loaded yet, so after the page has loaded each photo is also
-// read once through a plain Image (cached afterwards) to get its shape before the panel is opened.
+// Photos with w and h in content.js get their shape at once. Others are lazy in closed panels and have
+// not loaded yet, so after the page has loaded each is read once through a plain Image to get its shape.
 const ratioProbes = [];
+const sizedFrames = []; // photos whose size content.js gives (w, h)
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 let measureQueued = false;
 // One measurement per frame, however many photos load or resize events arrive
@@ -53,13 +54,21 @@ function buildGallery(photos, galleryId) {
     img.alt = photo.alt || 'photo';
     img.loading = 'lazy';
     img.style.objectPosition = photo.position || 'center 30%';
+    img.decoding = 'async';
     img.addEventListener('load', () => frameRatio(btn, img.naturalWidth, img.naturalHeight));
     btn.appendChild(img);
-    ratioProbes.push(() => {
-      const probe = new Image();
-      probe.onload = () => frameRatio(btn, probe.naturalWidth, probe.naturalHeight);
-      probe.src = photo.src;
-    });
+    if (photo.w && photo.h) {
+      // Known size: set the frame's shape now, so closed panels need not download the photo early
+      img.width = photo.w;
+      img.height = photo.h;
+      sizedFrames.push([btn, photo.w, photo.h]);
+    } else {
+      ratioProbes.push(() => {
+        const probe = new Image();
+        probe.onload = () => frameRatio(btn, probe.naturalWidth, probe.naturalHeight);
+        probe.src = photo.src;
+      });
+    }
 
     btn.addEventListener('click', () => {
       currentGalleryContext = { photos, currentIndex: idx, galleryId };
@@ -67,6 +76,7 @@ function buildGallery(photos, galleryId) {
     });
     gallery.appendChild(btn);
   });
+  sizedFrames.splice(0).forEach(([f, w, h]) => frameRatio(f, w, h));
   return gallery;
 }
 

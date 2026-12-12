@@ -61,7 +61,7 @@ In `index.html`, find the section by its id and edit the text in place:
      { src: 'images/fpd-1.jpg', alt: 'Team photo', caption: 'Summer internship', position: 'center 30%' }
    ]
    ```
-   `position` is optional: a CSS `object-position` for the cropped thumbnail (default `center 30%`); use it when the default crop cuts off a face, for example `'10% 30%'`. Captions are not shown under the thumbnails; they appear only in the photo viewer, where photos can be browsed with the arrow keys, arrow buttons, or a swipe gesture.
+   `w` and `h` are optional: the photo's width and height in pixels. Give them for every new photo, so the page can size its frame without downloading the photo early (on a Mac, the Finder's Get Info shows them). `position` is optional: a CSS `object-position` for the cropped thumbnail (default `center 30%`); use it when the default crop cuts off a face, for example `'10% 30%'`. Captions are not shown under the thumbnails; they appear only in the photo viewer, where photos can be browsed with the arrow keys, arrow buttons, or a swipe gesture.
 
 3. For Skills section photos, edit `skillsPhotos` at the bottom of `content.js`:
    ```javascript

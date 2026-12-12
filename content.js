@@ -43,8 +43,8 @@ const experiences = [
       'Worked on active defense trial teams for federal cases and conducted in-depth legal research.'
     ],
     photos: [
-      {src: 'images/fpd-1.jpg', alt: 'Josh with fellow interns outside the William Kenzo Nakamura U.S. Courthouse in Seattle', caption: 'Outside the Nakamura U.S. Courthouse, Seattle'},
-      {src: 'images/fpd-2.jpg', alt: 'Josh and two fellow interns at the Big Quilcene Trail trailhead', caption: 'Hiking the Big Quilcene Trail with fellow interns', position: '10% 30%'}
+      {src: 'images/fpd-1.jpg', alt: 'Josh with fellow interns outside the William Kenzo Nakamura U.S. Courthouse in Seattle', caption: 'Outside the Nakamura U.S. Courthouse, Seattle', w: 1200, h: 720},
+      {src: 'images/fpd-2.jpg', alt: 'Josh and two fellow interns at the Big Quilcene Trail trailhead', caption: 'Hiking the Big Quilcene Trail with fellow interns', position: '10% 30%', w: 1200, h: 900}
     ]
   },
   {
@@ -59,7 +59,7 @@ const experiences = [
       'Directed efforts across marketing, finance, technology, and stage design to earn the organization a high Net Promoter Score.'
     ],
     photos: [
-      {src: 'images/tedx-1.jpg', alt: 'The TEDxBrownU organizing team posing on stage beneath the TEDxBrownU screen', caption: 'The TEDxBrownU team'}
+      {src: 'images/tedx-1.jpg', alt: 'The TEDxBrownU organizing team posing on stage beneath the TEDxBrownU screen', caption: 'The TEDxBrownU team', w: 1200, h: 800}
     ]
   },
   {
@@ -86,7 +86,7 @@ const experiences = [
       'Drafted briefs for partners and clients on updates to global AI policy, including the EU AI Act.'
     ],
     photos: [
-      {src: 'images/clo-1.jpg', alt: 'Josh with fellow summer associates in the Christopher & Lee Ong office', caption: 'Summer associates at Christopher & Lee Ong, Kuala Lumpur'}
+      {src: 'images/clo-1.jpg', alt: 'Josh with fellow summer associates in the Christopher & Lee Ong office', caption: 'Summer associates at Christopher & Lee Ong, Kuala Lumpur', w: 720, h: 960}
     ]
   },
   {
@@ -112,7 +112,7 @@ const experiences = [
       'Observed felony jury trials and discussed investigative strategy with county Investigations Specialists.'
     ],
     photos: [
-      {src: 'images/pierce-1.jpg', alt: 'Josh having lunch with Pierce County Department of Public Defense colleagues', caption: 'Lunch with the Pierce County DPD team'}
+      {src: 'images/pierce-1.jpg', alt: 'Josh having lunch with Pierce County Department of Public Defense colleagues', caption: 'Lunch with the Pierce County DPD team', w: 1200, h: 540}
     ]
   },
   {
@@ -126,8 +126,8 @@ const experiences = [
       'Advanced community-building initiatives between neighboring tribal groups to promote regional stability and peace.'
     ],
     photos: [
-      {src: 'images/kachai-1.jpg', alt: 'Students in traditional dress performing a dance in the schoolyard in Kachai', caption: 'Students performing a traditional dance, Kachai'},
-      {src: 'images/kachai-2.jpg', alt: 'Josh with his class of students in their classroom', caption: 'With my students in Kachai'}
+      {src: 'images/kachai-1.jpg', alt: 'Students in traditional dress performing a dance in the schoolyard in Kachai', caption: 'Students performing a traditional dance, Kachai', w: 900, h: 1200},
+      {src: 'images/kachai-2.jpg', alt: 'Josh with his class of students in their classroom', caption: 'With my students in Kachai', w: 1170, h: 672}
     ]
   }
 ];
@@ -135,5 +135,5 @@ const experiences = [
 const skillsPhotos = [];
 
 const documentaryPhotos = [
-  {src: 'images/torties-1.jpg', alt: 'Josh with fellow award winners holding trophies at the Harvard Law School Torties', caption: 'Accepting Best Documentary at the Torties', position: 'center 68%'}
+  {src: 'images/torties-1.jpg', alt: 'Josh with fellow award winners holding trophies at the Harvard Law School Torties', caption: 'Accepting Best Documentary at the Torties', position: 'center 68%', w: 1200, h: 900}
 ];
