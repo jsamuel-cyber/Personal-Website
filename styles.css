@@ -628,3 +628,58 @@ main > section h2{ margin-bottom:56px; }
 .no-js .nav-links a{ min-height:44px; padding-inline:12px; font:500 var(--fs-sm)/1 var(--font-sans); color:var(--ink-soft); }
 .no-js .nav-links a::after{ display:block; }
 @media (width < 768px){ html.no-js{ scroll-padding-top:150px; } }
+
+
+/* ---------- Contact email line ---------- */
+.contact-email{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:24px;
+  font:500 var(--fs-base)/1.4 var(--font-sans); color:var(--ink-soft);
+}
+.contact-addr{ overflow-wrap:anywhere; user-select:all; }
+.copy-email{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 14px;
+  background:transparent; border:1px solid var(--ghost-line); border-radius:var(--r-sm);
+  font:500 var(--fs-sm)/1 var(--font-sans); color:var(--ink);
+  transition:border-color .2s var(--ease);
+}
+.copy-email:hover{ border-color:var(--ink); }
+
+/* ---------- Experience hint (desktop list only) ---------- */
+.exp-hint{ display:none; margin:-36px 0 20px; font-size:var(--fs-sm); color:var(--muted); }
+@media (width >= 1024px){ .exp-hint{ display:block; } }
+.no-js .exp-hint{ display:none; }
+
+/* ---------- Print: a clean, complete page ---------- */
+@media print{
+  :root{
+    --paper:#fff; --paper-2:#fff; --paper-3:#fff; --surface:#fff;
+    --ink:#000; --ink-soft:#222; --muted:#444; --brown:#444; --line:#ccc; --line-strong:#ccc;
+    --crimson:#000; --crimson-deep:#000;
+  }
+  @page{ margin:16mm; }
+  body{ font-size:11pt; background:#fff; color:#000; }
+  .site-header, .skip-link, .to-top, .overlay, .menu-btn, .exp-toolbar, .exp-hint, .exp-copy, .exp-visual,
+  .hero-photo, .contact-photo, .route, .inline-gallery, .skills-photos, .text-btn, .copy-email, .actions, .exp-plus, .foot-links{ display:none !important; }
+  .rise, .route li, .hero-photo img, .exp-panel-inner{ animation:none !important; opacity:1 !important; transform:none !important; }
+  main > section{ padding-block:0 !important; margin:0 0 18pt; background:#fff !important; color:#000 !important; }
+  main > section h2{ margin-bottom:10pt; font-size:20pt; }
+  h1{ font-size:28pt; }
+  .hero{ min-height:0 !important; padding:0 !important; }
+  .hero-grid, .school, .contact-grid, .more-row{ display:block !important; }
+  .school + .school{ margin-top:14pt; padding-top:14pt; }
+  .card{ break-inside:avoid; box-shadow:none !important; border:1px solid #ccc !important; }
+  #exp-list{ display:block !important; border-top:0; }
+  .exp{ display:block !important; break-inside:avoid; border-bottom:1px solid #ccc; }
+  .exp-bar{ display:block !important; min-height:0; padding:8pt 0 2pt; border:0 !important; }
+  .exp-bar::before{ display:none !important; }
+  .exp-main{ display:block !important; }
+  .exp-dates{ display:block; margin-top:2pt; }
+  .exp-body, .exp-body.open{ display:block !important; visibility:visible !important; grid-template-rows:none; min-height:0 !important; background:none !important; border:0 !important; }
+  .exp-panel{ overflow:visible !important; margin:0 !important; }
+  .exp-panel-inner{ padding:2pt 0 8pt !important; gap:6pt; }
+  .exp-panel-inner .exp-meta{ display:block !important; }
+  #contact{ --ink:#000; --ink-soft:#222; --crimson:#000; --band-fg:#000; background:#fff !important; color:#000 !important; }
+  .site-footer{ --footer-fg:#000; --footer-muted:#444; }
+  .site-footer{ background:#fff !important; color:#000 !important; padding:0; }
+  a[href$=".pdf"]::after{ content:" (joshuasamuel.org/" attr(href) ")"; font-size:9pt; color:#444; }
+}

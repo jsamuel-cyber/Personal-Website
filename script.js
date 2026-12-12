@@ -607,6 +607,26 @@ function decorateLinks() {
   });
 }
 
+/* ===== Copy email (mailto links do nothing for readers without a mail app) ===== */
+document.querySelectorAll('.copy-email').forEach(btn => {
+  const label = btn.querySelector('.copy-email-label');
+  const live = btn.nextElementSibling;
+  let timer = null;
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; }
+    } catch (e) { /* fall through to the fallback */ }
+    if (!ok) ok = copyTextFallback(text, btn.parentElement);
+    const msg = ok ? 'Copied' : 'Couldn’t copy';
+    label.textContent = msg;
+    live.textContent = ok ? 'Email address copied' : 'Couldn’t copy the email address';
+    clearTimeout(timer);
+    timer = setTimeout(() => { label.textContent = 'Copy email'; live.textContent = ''; }, 2000);
+  });
+});
+
 /* ===== Init (scripts are deferred, so the DOM is ready) ===== */
 initExperience();
 window.addEventListener('load', () => ratioProbes.forEach(run => run()));
